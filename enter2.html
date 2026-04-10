@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FuelCast | Premium Trip Planner</title>
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --accent: #2ecc71;
+            --text-dark: #2d3436;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* High-quality Road Trip Background */
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-dark);
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        h2 {
+            margin-top: 0;
+            font-weight: 800;
+            text-align: center;
+            letter-spacing: -1px;
+            color: #1e293b;
+            font-size: 1.8rem;
+        }
+
+        .input-group { margin-bottom: 1.5rem; }
+
+        label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #475569;
+            text-transform: uppercase;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.9);
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .result-box {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 15px;
+            text-align: center;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .total-amount {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--accent);
+            display: block;
+            margin: 5px 0;
+        }
+
+        .hidden { display: none; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logout-link {
+            display: block;
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<div id="login-container" class="glass-card">
+    <h2>RoadTrip Login</h2>
+    <div class="input-group">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="explorer@road.com">
+    </div>
+    <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="pass" placeholder="••••••••">
+    </div>
+    <button onclick="toggleApp(true)">Enter Dashboard</button>
+</div>
+
+<div id="app-container" class="glass-card hidden">
+    <h2>Cost Estimator</h2>
+    
+    <div class="input-group">
+        <label>Trip Distance (km)</label>
+        <input type="number" id="dist" placeholder="0">
+    </div>
+
+    <div style="display: flex; gap: 10px;">
+        <div class="input-group" style="flex: 1;">
+            <label>Mileage (km/L)</label>
+            <input type="number" id="mil" placeholder="15">
+        </div>
+        <div class="input-group" style="flex: 1;">
+            <label>Fuel Price</label>
+            <input type="number" id="prc" placeholder="1.20">
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label>Currency</label>
+        <select id="cur">
+            <option value="$">USD ($)</option>
+            <option value="£">GBP (£)</option>
+            <option value="€">EUR (€)</option>
+            <option value="₹">INR (₹)</option>
+        </select>
+    </div>
+
+    <button onclick="calculate()">Calculate Now</button>
+
+    <div id="res" class="result-box hidden">
+        <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: #94a3b8;">Total Fuel Cost</span>
+        <span class="total-amount" id="cost-display">$0.00</span>
+        <span id="liters-display" style="color: #64748b; font-size: 0.9rem;"></span>
+    </div>
+
+    <a href="#" class="logout-link" onclick="toggleApp(false)">Exit Dashboard</a>
+</div>
+
+<script>
+    function toggleApp(isLoggedIn) {
+        if(isLoggedIn) {
+            document.getElementById('login-container').classList.add('hidden');
+            document.getElementById('app-container').classList.remove('hidden');
+        } else {
+            document.getElementById('app-container').classList.add('hidden');
+            document.getElementById('login-container').classList.remove('hidden');
+        }
+    }
+
+    function calculate() {
+        const d = parseFloat(document.getElementById('dist').value);
+        const m = parseFloat(document.getElementById('mil').value);
+        const p = parseFloat(document.getElementById('prc').value);
+        const c = document.getElementById('cur').value;
+
+        if (d && m && p) {
+            const liters = d / m;
+            const total = liters * p;
+
+            document.getElementById('cost-display').innerText = c + total.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            document.getElementById('liters-display').innerText = `You'll need approx. ${liters.toFixed(1)} liters`;
+            document.getElementById('res').classList.remove('hidden');
+        } else {
+            alert("Please fill in all fields with valid numbers!");
+        }
+    }
+</script>
+
+</body>
+</html>
